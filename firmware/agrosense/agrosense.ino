@@ -4,8 +4,7 @@
 // ---- Pin, sesuai System Design v1.1 ----
 const int PIN_SOIL = 34, PIN_DHT = 27, PIN_FLOAT = 32;
 const int PIN_PUMP = 25;
-const int PIN_LED = 2;     // LED bawaan board. Ganti 26 kalau LED luar sudah dipasang
-const int PIN_BUZZ = 33;   // buzzer opsional, aman walau belum dipasang
+const int PIN_LED = 2;     // LED bawaan board
 
 // Float switch: pelampung di ATAS = tangki penuh, di BAWAH = tangki rendah.
 // true  = kontak TERBUKA (pin HIGH) berarti penuh, tertutup (pin LOW) berarti rendah.
@@ -82,7 +81,6 @@ void setup() {
   pinMode(PIN_PUMP, OUTPUT);
   pompa(false);                                    // pompa OFF sebelum apa pun
   pinMode(PIN_LED, OUTPUT);
-  pinMode(PIN_BUZZ, OUTPUT);
   pinMode(PIN_FLOAT, INPUT_PULLUP);
   analogReadResolution(12);
   analogSetPinAttenuation(PIN_SOIL, ADC_11db);
@@ -113,10 +111,9 @@ void loop() {
   }
   if (state == SIRAM && now - tState >= DURASI_SIRAM_MS) pindah(PANTAU, "watering time finished");
 
-  // Indikator lokal: LED berkedip saat BLOKIR, buzzer berbunyi 5 detik tiap 30 detik
+  // Indikator lokal: LED bawaan berkedip saat BLOKIR
   bool kedip = (now / 500) % 2;
   digitalWrite(PIN_LED, (state == BLOKIR && kedip) ? HIGH : LOW);
-  digitalWrite(PIN_BUZZ, (state == BLOKIR && kedip && (now / 5000) % 6 == 0) ? HIGH : LOW);
 
   if (now - tSampel < INTERVAL_SAMPEL_MS) return;
   tSampel = now;

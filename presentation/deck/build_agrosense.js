@@ -226,7 +226,6 @@ const THEME = { name: 'AgroSense', headFontFace: 'Arial', bodyFontFace: 'Calibri
   txt(s, 'port USB', { x: 4.5, y: 5.05, w: 2.2, h: 0.3, fontSize: 13, bold: true, align: 'center' });
   // right side
   box(7.3, 1.4, 5.43, 0.85, 'LED bawaan board (GPIO2)', null, 'LED', {});
-  txt(s, 'nanti LED luar GPIO26, buzzer GPIO33', { x: 9.9, y: 1.52, w: 2.7, h: 0.32, fontSize: 12, color: MUTED, align: 'right' });
   txt(s, 'GPIO2', { x: 5.55, y: 1.68, w: 1.05, h: 0.3, fontSize: 13, bold: true, color: MINT, align: 'right', valign: 'middle' });
   arrow(s, 6.77, 1.83, 7.28, 1.83);
   // relay box with aligned rows

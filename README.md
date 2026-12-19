@@ -37,8 +37,7 @@ Catatan: `dashboard.png` hanya tangkapan layar dashboard dari simulator lokal (d
 | DHT22 (DATA) | GPIO27 | |
 | Float switch | GPIO32 | Kaki lain ke GND, pakai pull-up internal |
 | Relay (IN) | GPIO25 | Relay menyalakan pompa 5V |
-| LED status | GPIO2 | LED bawaan board (bisa diganti GPIO26 untuk LED luar) |
-| Buzzer (opsional) | GPIO33 | |
+| LED status | GPIO2 | LED bawaan board, berkedip saat BLOCKED |
 
 ## Cara merakit (ringkas)
 
