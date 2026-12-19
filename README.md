@@ -14,7 +14,7 @@ AgroSense adalah pot pintar (smart pot) berbasis IoT dengan ESP32. Alat ini memb
 |---|---|
 | `firmware/agrosense/` | Kode ESP32 (`agrosense.ino`), logika penyiraman lokal tanpa MQTT |
 | `docs/` | `Panduan_Merakit_AgroSense.docx`, panduan merakit langkah demi langkah |
-| `presentation/` | `AgroSense.pptx` (slide pameran), `Naskah_Presentasi_AgroSense.docx`, dan `dashboard.png` (tangkapan layar dashboard) |
+| `presentation/` | `AgroSense.pptx` (slide pameran) dan `dashboard.png` (tangkapan layar dashboard) |
 
 ## Komponen
 
