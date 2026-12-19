@@ -19,6 +19,7 @@ Produk IoT
 | `firmware/agrosense/` | Kode ESP32 (`agrosense.ino`) |
 | `docs/` | `Panduan_Merakit_AgroSense.docx` |
 | `presentation/` | `AgroSense.pptx` dan `dashboard.png` |
+| `poster/` | `AgroSense-Poster.pdf` (poster A2, isinya sama dengan PPT) |
 
 ## Latar Belakang
 
