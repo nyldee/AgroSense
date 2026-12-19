@@ -4,10 +4,10 @@ AgroSense adalah pot pintar (smart pot) berbasis IoT dengan ESP32. Alat ini memb
 
 ## Tim
 
-- Muhammad Edlyn Haryandi
-- Muhammad Ikhsan Nurasid
-- Brilliant Adam Lucky Ionara Dosi P. D.
-
+- 2602183193 - Muhammad Edlyn Haryandi
+- 2602208076 - Brilliant Adam Lucky Ionara Dosi P.D
+- 2602168053 - MUHAMMAD IKHSAN NURASID
+  
 ## Isi repo
 
 | Folder | Isi |
