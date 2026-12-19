@@ -13,11 +13,8 @@ AgroSense adalah pot pintar (smart pot) berbasis IoT dengan ESP32. Alat ini memb
 | Folder | Isi |
 |---|---|
 | `firmware/agrosense/` | Kode ESP32 (`agrosense.ino`), logika penyiraman lokal tanpa MQTT |
-| `docs/` | `Panduan_Merakit_AgroSense.docx`, panduan merakit langkah demi langkah (versi relay) |
-| `presentation/` | `AgroSense.pptx` (slide pameran) dan `Naskah_Presentasi_AgroSense.docx` |
-| `presentation/deck/` | Skrip pembuat slide: `crop.py` (memotong gambar dari poster) dan `build_agrosense.js` (pptxgenjs), plus `dashboard.png` |
-
-Catatan: `dashboard.png` hanya tangkapan layar dashboard dari simulator lokal (datanya simulasi). Kode sumber dashboard belum ada di repo ini.
+| `docs/` | `Panduan_Merakit_AgroSense.docx`, panduan merakit langkah demi langkah |
+| `presentation/` | `AgroSense.pptx` (slide pameran), `Naskah_Presentasi_AgroSense.docx`, dan `dashboard.png` (tangkapan layar dashboard) |
 
 ## Komponen
 
@@ -39,7 +36,7 @@ Catatan: `dashboard.png` hanya tangkapan layar dashboard dari simulator lokal (d
 | Relay (IN) | GPIO25 | Relay menyalakan pompa 5V |
 | LED status | GPIO2 | LED bawaan board, berkedip saat BLOCKED |
 
-## Cara merakit (ringkas)
+## Cara merakit
 
 ESP32 mendapat daya dari kabel USB. Pompa mendapat daya terpisah dari adaptor 5V, dan sirkuit pompa tidak berbagi GND dengan ESP32.
 
@@ -49,15 +46,15 @@ ESP32 mendapat daya dari kabel USB. Pompa mendapat daya terpisah dari adaptor 5V
 4. Pompa: positif adaptor 5V ke COM relay, NO relay ke positif pompa (titik merah), negatif pompa langsung ke negatif adaptor.
 5. Dioda 1N4007 dipasang paralel dengan pompa, sisi bergaris ke positif pompa (dioda flyback).
 
-Detail lengkap, gambar, dan langkah uji ada di [docs/Panduan_Merakit_AgroSense.docx](docs/Panduan_Merakit_AgroSense.docx). Kalau ada beda, ikuti panduan itu.
+Detail lengkap, gambar, dan langkah uji ada di [docs/Panduan_Merakit_AgroSense.docx](docs/Panduan_Merakit_AgroSense.docx).
 
 ## Cara upload (flash) firmware
 
 1. Pasang [Arduino IDE](https://www.arduino.cc/en/software).
 2. Tambahkan board ESP32: **File > Preferences > Additional Board Manager URLs**, isi `https://espressif.github.io/arduino-esp32/package_esp32_index.json`, lalu pasang **esp32 by Espressif Systems** dari **Boards Manager**.
-3. Pasang library **DHT sensor library** (Adafruit) dari **Library Manager**, ikut pasang **Adafruit Unified Sensor** kalau diminta.
+3. Pasang library **DHT sensor library** (Adafruit) dari **Library Manager** dan **Adafruit Unified Sensor**.
 4. Buka `firmware/agrosense/agrosense.ino`.
-5. Pilih board **ESP32 Dev Module** dan port COM yang sesuai, lalu klik **Upload**. Kalau macet di "Connecting...", tahan tombol **BOOT** di board sampai upload mulai.
+5. Pilih board **ESP32 Dev Module** dan port COM ESP32, lalu klik **Upload**. Kalau macet di "Connecting...", tahan tombol **BOOT** di board sampai upload mulai.
 6. Buka **Serial Monitor** pada **115200 baud** untuk melihat pembacaan sensor dan state (MONITOR, COUNTDOWN, WATERING, BLOCKED).
 
 ## Kalibrasi dan pengaturan
@@ -67,16 +64,5 @@ Ubah konstanta di bagian atas `agrosense.ino`:
 - `SOIL_D` dan `SOIL_W`: nilai ADC sensor tanah saat kering (di udara) dan basah (di air), dari hasil kalibrasi.
 - `AMBANG_KERING` (default 40%) dan `AMBANG_BASAH` (default 80%): batas mulai siram dan batas tanah dianggap basah.
 - `DURASI_SIRAM_MS` (default 5 detik): lama pompa menyala sekali siram.
-- `RELAY_AKTIF_HIGH`: ganti ke `false` kalau relay ternyata aktif LOW.
-- `FLOAT_PENUH_SAAT_TERBUKA`: sesuaikan dengan arah pemasangan float switch.
-
-## Membuat ulang slide
-
-Butuh Node.js (`pptxgenjs`, `sharp`) dan Python (`Pillow`, `numpy`):
-
-```bash
-python crop.py poster.png              # memotong ikon/foto dari render poster A2 ke /home/user/assets
-node build_agrosense.js <folder_assets> AgroSense.pptx <folder_skill_pptx>
-```
-
-Path di `crop.py` masih tertulis `/home/user/assets`, sesuaikan dengan komputer kamu. Render poster dan `apply_theme.js` (folder skill pptx) tidak ada di repo ini.
+- `RELAY_AKTIF_HIGH`: `true` (relay aktif HIGH).
+- `FLOAT_PENUH_SAAT_TERBUKA`: `true` (pelampung di atas = tangki penuh).
