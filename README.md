@@ -42,11 +42,13 @@ Catatan: `dashboard.png` hanya tangkapan layar dashboard dari simulator lokal (d
 
 ## Cara merakit (ringkas)
 
-1. Sambungkan semua GND jadi satu: GND ESP32, GND sensor, GND relay, dan negatif adaptor 5V.
-2. Sensor tanah dan DHT22 dapat daya dari 3V3 ESP32, kabel data ke GPIO34 dan GPIO27.
-3. Float switch: satu kaki ke GPIO32, kaki lainnya ke GND.
-4. Relay: VCC ke 5V, GND ke GND, IN ke GPIO25.
-5. Pompa: positif adaptor 5V ke COM relay, NO relay ke positif pompa, negatif pompa ke negatif adaptor. Pasang 1N4007 terbalik paralel dengan pompa (garis dioda ke sisi positif).
+ESP32 mendapat daya dari kabel USB. Pompa mendapat daya terpisah dari adaptor 5V, dan sirkuit pompa tidak berbagi GND dengan ESP32.
+
+1. Sensor tanah dan DHT22: VCC ke 3V3 ESP32, GND ke GND, kabel data ke GPIO34 (tanah) dan GPIO27 (DHT22).
+2. Float switch: satu kaki ke GPIO32, kaki lainnya ke GND (pull-up internal, tidak perlu resistor).
+3. Relay (SRD-05VDC-SL-C): VCC ke VIN ESP32 (5V dari USB), GND ke GND ESP32, IN ke GPIO25. Relay ini aktif HIGH.
+4. Pompa: positif adaptor 5V ke COM relay, NO relay ke positif pompa (titik merah), negatif pompa langsung ke negatif adaptor.
+5. Dioda 1N4007 dipasang paralel dengan pompa, sisi bergaris ke positif pompa (dioda flyback).
 
 Detail lengkap, gambar, dan langkah uji ada di [docs/Panduan_Merakit_AgroSense.docx](docs/Panduan_Merakit_AgroSense.docx). Kalau ada beda, ikuti panduan itu.
 
